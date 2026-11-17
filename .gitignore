@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Datos (se regeneran con src/prepare_data.py)
+data/*
+!data/.gitkeep
+*.csv
+*.csv.gz
+*.parquet
+
+# Jupyter
+.ipynb_checkpoints/
