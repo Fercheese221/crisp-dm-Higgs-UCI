@@ -231,3 +231,7 @@ data/*
 
 # Jupyter
 .ipynb_checkpoints/
+
+# Archivos locales de Jupyter / Anaconda
+.virtual_documents/
+anaconda_projects/
