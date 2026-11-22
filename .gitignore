@@ -235,3 +235,5 @@ data/*
 # Archivos locales de Jupyter / Anaconda
 .virtual_documents/
 anaconda_projects/
+# Modelos entrenados (pesados, se regeneran con notebooks/03_modelado.ipynb)
+modelos/

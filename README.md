@@ -12,10 +12,19 @@ usando solo las variables de bajo nivel, y cuánto aportan las de alto nivel?
 3. Abrir notebooks/00_muestreo.ipynb, poner en RUTA_CSV la ruta al archivo
    descargado y ejecutar todas las celdas. Genera data/higgs_sample.parquet
    y data/higgs_test.parquet (semilla 42, así todos obtienen los mismos archivos).
+4. Ejecutar en orden `01_eda`, `02_preparacion` y `03_modelado`. El último tarda
+   cerca de una hora y guarda los modelos en `modelos/`.
+
 ## Estructura
 - `data/`: parquet locales (ignorados por Git)
 - `notebooks/`: análisis por fase de CRISP-DM
-- `src/`: código reutilizable
+  - `00_muestreo`: genera la muestra de trabajo y el conjunto de prueba
+  - `01_eda`: fase 2, comprensión de los datos
+  - `02_preparacion`: fase 3, duplicados, conjuntos A y B, partición y Pipeline
+  - `03_modelado`: fase 4, curva de aprendizaje, ajuste y ensambles
+- `src/higgs.py`: funciones compartidas (variables, partición y preprocesamiento)
+- `resultados/`: tablas de resultados (AUC, hiperparámetros, curva de aprendizaje)
+- `modelos/`: modelos entrenados en formato joblib (ignorados por Git)
 
 ## Datos
 Whiteson, D. (2014). HIGGS. UCI Machine Learning Repository.

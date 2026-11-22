@@ -1,0 +1,42 @@
+{
+  "LogReg_A": {
+    "modelo__C": 0.01
+  },
+  "RandomForest_A": {
+    "modelo__min_samples_leaf": 10,
+    "modelo__max_features": "sqrt"
+  },
+  "HistGB_A": {
+    "modelo__min_samples_leaf": 100,
+    "modelo__max_leaf_nodes": 63,
+    "modelo__learning_rate": 0.05,
+    "modelo__l2_regularization": 1.0
+  },
+  "MLP_A": {
+    "modelo__hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "modelo__alpha": 0.001
+  },
+  "LogReg_B": {
+    "modelo__C": 10
+  },
+  "RandomForest_B": {
+    "modelo__min_samples_leaf": 10,
+    "modelo__max_features": 0.33
+  },
+  "HistGB_B": {
+    "modelo__min_samples_leaf": 100,
+    "modelo__max_leaf_nodes": 63,
+    "modelo__learning_rate": 0.05,
+    "modelo__l2_regularization": 1.0
+  },
+  "MLP_B": {
+    "modelo__hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "modelo__alpha": 0.001
+  }
+}
