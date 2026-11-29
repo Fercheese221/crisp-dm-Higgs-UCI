@@ -228,6 +228,9 @@ data/*
 *.csv
 *.csv.gz
 *.parquet
+# Resultados pequeños de cada fase sí se versionan; las probabilidades de prueba (41 MB) no
+!resultados/*.csv
+resultados/*.npz
 
 # Jupyter
 .ipynb_checkpoints/
