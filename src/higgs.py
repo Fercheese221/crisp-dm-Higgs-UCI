@@ -4,12 +4,16 @@ Tenerlas en un solo lugar garantiza que todas las fases usen exactamente
 los mismos conjuntos de variables, la misma partición y el mismo
 preprocesamiento.
 """
+import json
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import train_test_split
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import FunctionTransformer, StandardScaler
 
@@ -17,6 +21,7 @@ SEMILLA = 42
 RAIZ = Path(__file__).resolve().parents[1]
 RUTA_MUESTRA = RAIZ / "data" / "higgs_sample.parquet"
 RUTA_PRUEBA = RAIZ / "data" / "higgs_test.parquet"
+RUTA_PARAMETROS = RAIZ / "resultados" / "mejores_parametros.json"
 
 # 21 variables de bajo nivel (lo que mide el detector)
 BAJO = (
@@ -85,3 +90,49 @@ def crear_pipeline(modelo, columnas, escalar, log_colas=True):
     """
     prep = preprocesador(columnas, log_colas) if escalar else seleccionar(columnas)
     return Pipeline([("prep", prep), ("modelo", modelo)])
+
+
+# Modelo base y preprocesamiento de cada algoritmo. Deben coincidir con
+# ESPACIOS de notebooks/03_modelado.ipynb (que además define el espacio de búsqueda).
+def _modelos_base():
+    return {
+        "LogReg": (LogisticRegression(max_iter=2000), dict(escalar=True, log_colas=False)),
+        "RandomForest": (RandomForestClassifier(n_estimators=100, n_jobs=-1, random_state=SEMILLA),
+                         dict(escalar=False)),
+        "HistGB": (HistGradientBoostingClassifier(max_iter=1000, early_stopping=True,
+                                                  random_state=SEMILLA),
+                   dict(escalar=False)),
+        "MLP": (MLPClassifier(batch_size=256, early_stopping=True, max_iter=200,
+                              random_state=SEMILLA),
+                dict(escalar=True, log_colas=True)),
+    }
+
+
+NOMBRES_BASE = ["LogReg", "RandomForest", "HistGB", "MLP"]
+
+
+def cargar_mejores_parametros():
+    """Lee resultados/mejores_parametros.json -> {(modelo, conjunto): {param: valor}}."""
+    with open(RUTA_PARAMETROS) as f:
+        crudo = json.load(f)
+    mejores = {}
+    for clave, params in crudo.items():
+        modelo, conj = clave.rsplit("_", 1)
+        mejores[(modelo, conj)] = {k: tuple(v) if isinstance(v, list) else v
+                                   for k, v in params.items()}
+    return mejores
+
+
+def modelo_final(nombre, conj, mejores=None):
+    """Pipeline sin entrenar con los mejores hiperparámetros de (modelo, conjunto).
+
+    Igual que modelo_final de 03_modelado, pero lee los parámetros del JSON en
+    lugar de repetir la búsqueda. RandomForest usa 200 árboles en el modelo final.
+    """
+    mejores = mejores or cargar_mejores_parametros()
+    modelo, prep = _modelos_base()[nombre]
+    pipe = crear_pipeline(modelo, CONJUNTOS[conj], **prep)
+    pipe.set_params(**mejores[(nombre, conj)])
+    if nombre == "RandomForest":
+        pipe.set_params(modelo__n_estimators=200)
+    return pipe
