@@ -31,7 +31,7 @@ Un notebook por fase CRISP-DM, ejecutados en orden, que comparten la lógica a t
 ## Reglas de datos importantes
 
 - `cargar_muestra()` elimina duplicados por defecto (`quitar_duplicados=True`); el EDA y la fase 2 documentan por qué. Usa `quitar_duplicados=False` solo para comparar.
-- `cargar_prueba()` (conjunto de prueba) debe usarse **una única vez**, en la fase 5. No lo uses para ajustar ni comparar modelos; la selección va sobre validación.
+- `cargar_prueba()` (conjunto de prueba) elimina duplicados por defecto, igual que `cargar_muestra()`, y debe usarse **una única vez**, en la fase 5. No lo uses para ajustar ni comparar modelos; la selección va sobre validación.
 - `data/*`, `*.parquet` y `modelos/` están en `.gitignore`; los modelos entrenados (`modelos/{Modelo}_{A|B}.joblib`) se regeneran ejecutando `03_modelado`. Lo que sí se versiona de esa fase es `resultados/mejores_parametros.json`; el notebook también escribe/lee `resultados/validacion_modelos.csv`, que hoy no está en el repo.
 - `03_modelado` guarda cada modelo base con joblib y reconstruye el `VotingClassifier` envolviéndolos en `FrozenEstimator` (sin reentrenar); el ensamble no se guarda en disco.
 
