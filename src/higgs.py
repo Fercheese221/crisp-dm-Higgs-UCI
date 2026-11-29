@@ -48,9 +48,16 @@ def cargar_muestra(quitar_duplicados=True):
     return df
 
 
-def cargar_prueba():
-    """Conjunto de prueba. Solo se usa en la fase 5, una única vez."""
-    return pd.read_parquet(RUTA_PRUEBA)
+def cargar_prueba(quitar_duplicados=True):
+    """Conjunto de prueba. Solo se usa en la fase 5, una única vez.
+
+    Igual que cargar_muestra, elimina por defecto las filas repetidas (602 de
+    500 000; ninguna con etiquetas contradictorias).
+    """
+    df = pd.read_parquet(RUTA_PRUEBA)
+    if quitar_duplicados:
+        df = df.drop_duplicates(ignore_index=True)
+    return df
 
 
 def dividir(df, prop_validacion=0.2, semilla=SEMILLA):

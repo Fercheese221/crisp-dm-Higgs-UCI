@@ -1,5 +1,7 @@
 # Reporte técnico detallado: clasificación de eventos con bosón de Higgs (HIGGS, UCI)
 
+*Leonardo de Jesús Esquivel Palacios, Fernando Tapia Martínez y Ángel Noel Pérez Martínez*
+
 Este reporte documenta, fase por fase, todo lo que se hizo en el proyecto, las decisiones tomadas y por qué, y los resultados completos. El resumen en formato de artículo está en `articulo.md`; aquí se incluyen los detalles que allá se omiten (hiperparámetros, tablas completas, tiempos, reproducibilidad y problemas encontrados).
 
 **Pregunta central.** ¿Se pueden distinguir eventos con bosón de Higgs de eventos de fondo usando solo las variables de bajo nivel, y cuánto aportan las de alto nivel?
@@ -39,7 +41,7 @@ La diferencia de desempeño entre B y A, modelo por modelo, mide cuánto aportan
 El archivo original (`HIGGS.csv.gz`, 2.8 GB comprimido, 11 000 000 filas y 29 columnas, es decir, etiqueta más 28 variables) no está en el repositorio. `00_muestreo` lo lee por bloques de 500 000 filas para controlar la memoria y genera, con semilla 42:
 
 - **Muestra de trabajo:** 500 000 filas elegidas al azar entre las primeras 10 500 000, con índices exactos y reproducibles (53.1 % de señal).
-- **Conjunto de prueba:** las últimas 500 000 filas del archivo (52.9 % de señal).
+- **Conjunto de prueba:** las últimas 500 000 filas del archivo (52.9 % de señal). Al cargarlo se eliminan 602 filas repetidas (ninguna con etiquetas contradictorias), igual que en la muestra, y quedan **499 398 eventos** (53.0 % de señal).
 
 Las columnas se guardan en `float32` y la etiqueta en `int8`. En la ejecución de verificación el muestreo tardó 86 segundos.
 
@@ -225,35 +227,35 @@ Al reentrenar todo en una máquina distinta, la diferencia máxima de AUC de val
 
 Los modelos deterministas se reproducen exactamente; la red neuronal y los ensambles que la incluyen varían unas milésimas al reentrenar. Esto confirma que muestra y partición son las mismas.
 
-### 5.3. Resultados en prueba (500 000 eventos, 52.9 % señal)
+### 5.3. Resultados en prueba (499 398 eventos sin duplicados, 53.0 % señal)
 
 | Modelo | Conj. | AUC | IC 95 % | Exactitud |
 |---|---|---|---|---|
-| Regresión logística | A | 0.5959 | 0.5943 – 0.5975 | 0.5666 |
+| Regresión logística | A | 0.5959 | 0.5943 – 0.5974 | 0.5668 |
 | Random Forest | A | 0.7195 | 0.7181 – 0.7209 | 0.6598 |
-| HistGB | A | 0.7374 | 0.7360 – 0.7388 | 0.6733 |
-| MLP | A | 0.7608 | 0.7595 – 0.7621 | 0.6932 |
-| Voting | A | 0.7576 | 0.7562 – 0.7589 | 0.6914 |
-| **Stacking** | A | **0.7659** | 0.7646 – 0.7672 | 0.6974 |
-| Regresión logística | B | 0.6842 | 0.6828 – 0.6857 | 0.6413 |
+| HistGB | A | 0.7374 | 0.7360 – 0.7387 | 0.6733 |
+| MLP | A | 0.7607 | 0.7594 – 0.7620 | 0.6932 |
+| Voting | A | 0.7575 | 0.7562 – 0.7588 | 0.6915 |
+| **Stacking** | A | **0.7659** | 0.7646 – 0.7672 | 0.6975 |
+| Regresión logística | B | 0.6843 | 0.6828 – 0.6857 | 0.6415 |
 | Random Forest | B | 0.8148 | 0.8137 – 0.8160 | 0.7351 |
-| HistGB | B | 0.8249 | 0.8237 – 0.8260 | 0.7425 |
-| MLP | B | 0.8289 | 0.8278 – 0.8301 | 0.7476 |
-| Voting | B | 0.8277 | 0.8265 – 0.8288 | 0.7467 |
-| **Stacking** | B | **0.8337** | 0.8325 – 0.8348 | 0.7506 |
+| HistGB | B | 0.8249 | 0.8237 – 0.8260 | 0.7426 |
+| MLP | B | 0.8289 | 0.8278 – 0.8301 | 0.7477 |
+| Voting | B | 0.8277 | 0.8265 – 0.8288 | 0.7468 |
+| **Stacking** | B | **0.8337** | 0.8326 – 0.8348 | 0.7506 |
 
-**Prueba frente a validación.** La diferencia de AUC es menor de 0.004 en todos los casos (la mayor: Random Forest A, +0.0034), por lo que la selección de modelos no sobreajustó la validación.
+**Prueba frente a validación.** La diferencia de AUC es menor de 0.004 en todos los casos (la mayor: Random Forest A, +0.0033), por lo que la selección de modelos no sobreajustó la validación.
 
 **Ganancia de B sobre A en prueba:**
 
 | Modelo | A | B | B − A |
 |---|---|---|---|
-| Regresión logística | 0.5959 | 0.6842 | 0.0883 |
-| Random Forest | 0.7195 | 0.8148 | 0.0953 |
+| Regresión logística | 0.5959 | 0.6843 | 0.0884 |
+| Random Forest | 0.7195 | 0.8148 | 0.0954 |
 | HistGB | 0.7374 | 0.8249 | 0.0875 |
-| MLP | 0.7608 | 0.8289 | 0.0682 |
-| Voting | 0.7576 | 0.8277 | 0.0701 |
-| Stacking | 0.7659 | 0.8337 | 0.0677 |
+| MLP | 0.7607 | 0.8289 | 0.0682 |
+| Voting | 0.7575 | 0.8277 | 0.0701 |
+| Stacking | 0.7659 | 0.8337 | 0.0678 |
 
 ![AUC en prueba, conjunto A frente a B](figuras/prueba_auc_A_vs_B.png)
 
@@ -284,7 +286,7 @@ Las siete variables de alto nivel suman 0.354 de caída frente a 0.115 de las 21
 
 ### 6.2. Costo contra beneficio
 
-Con el conjunto B, pasar de la regresión logística a HistGB sube el AUC de 0.684 a 0.825 por medio minuto de entrenamiento. Después los rendimientos decrecen: la red le saca 0.004 a HistGB con seis veces más tiempo, y el stacking 0.005 a la red con cuatro veces más. La excepción es el conjunto A, donde la red supera a HistGB por 0.024, por lo que si solo se dispone de lo que mide el detector la red sí justifica su costo.
+Con el conjunto B, pasar de la regresión logística a HistGB sube el AUC de 0.684 a 0.825 por medio minuto de entrenamiento. Después los rendimientos decrecen: la red le saca 0.004 a HistGB con seis veces más tiempo, y el stacking 0.005 a la red con cuatro veces más. La excepción es el conjunto A, donde la red supera a HistGB por 0.023, por lo que si solo se dispone de lo que mide el detector la red sí justifica su costo.
 
 ![AUC en prueba frente al tiempo de entrenamiento](figuras/prueba_costo.png)
 
@@ -301,7 +303,7 @@ Con el conjunto B, pasar de la regresión logística a HistGB sube el AUC de 0.6
 - **Importancia de variables.** Describe a HistGB y está afectada por la correlación entre masas.
 - **Ruido de entrenamiento.** Reentrenar la red cambia el AUC unas ±0.002; diferencias menores entre MLP, Voting y Stacking no son concluyentes.
 - **Datos simulados.** No hay garantía de que las cifras se mantengan con datos reales de un detector.
-- **Duplicados en prueba.** Se eliminaron en la muestra de trabajo pero no en el conjunto de prueba, que se usa tal cual; con 0.1 % de repetidas el efecto esperado es mínimo, pero no se midió.
+- **Coincidencias entre prueba y muestra.** Aunque ya no hay duplicados dentro de cada conjunto, 1 223 filas de la prueba (0.24 %) tienen exactamente los mismos valores en las 28 variables que algún evento de la muestra de trabajo (entrenamiento o validación). No se eliminaron. Como cada fila coincidente es un evento que el modelo pudo ver en el entrenamiento, el efecto esperado sobre el AUC es mínimo, pero no se midió.
 
 ## 8. Reproducibilidad
 

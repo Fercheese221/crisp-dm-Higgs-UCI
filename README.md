@@ -20,3 +20,6 @@ usando solo las variables de bajo nivel, y cuánto aportan las de alto nivel?
 ## Datos
 Whiteson, D. (2014). HIGGS. UCI Machine Learning Repository.
 https://doi.org/10.24432/C5V312 (CC BY 4.0)
+
+## Autores
+Leonardo de Jesús Esquivel Palacios, Fernando Tapia Martínez y Ángel Noel Pérez Martínez.

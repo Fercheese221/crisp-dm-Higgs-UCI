@@ -1,6 +1,6 @@
 # Buscando la aguja en el pajar del LHC: cuánta información de los eventos de Higgs capturan los modelos sin ayuda de los físicos
 
-*[Autores: completar]*
+*Leonardo de Jesús Esquivel Palacios, Fernando Tapia Martínez y Ángel Noel Pérez Martínez*
 
 ## Resumen
 
@@ -25,7 +25,7 @@ Usamos el dataset HIGGS (Whiteson, 2014; CC BY 4.0), formado por 11 millones de 
 - **Bajo nivel (21):** momento transverso (`pt`), pseudorrapidez (`eta`) y ángulo (`phi`) del leptón y de los cuatro jets, la etiqueta de quark *b* (`btag`) de cada jet, y la magnitud y el ángulo de la energía faltante.
 - **Alto nivel (7):** `m_jj`, `m_jjj`, `m_lv`, `m_jlv`, `m_bb`, `m_wbb` y `m_wwbb`, masas invariantes que combinan varias de las anteriores.
 
-Trabajamos con dos subconjuntos del archivo original, ambos con semilla fija (42): una **muestra de 500 000 eventos** tomada al azar de los primeros 10.5 millones, y un **conjunto de prueba** formado por los últimos 500 000 eventos, reservado para la evaluación final.
+Trabajamos con dos subconjuntos del archivo original, ambos con semilla fija (42): una **muestra de 500 000 eventos** tomada al azar de los primeros 10.5 millones, y un **conjunto de prueba** formado por los últimos 500 000 eventos, reservado para la evaluación final. En ambos se eliminaron las filas repetidas (534 en la muestra y 602 en la prueba, que queda con 499 398 eventos).
 
 ### 2.1. Exploración
 
@@ -67,13 +67,13 @@ La métrica principal es el **AUC**, que no depende del umbral y es apropiada co
 | Modelo | AUC, conjunto A | AUC, conjunto B | B − A | Exactitud A | Exactitud B |
 |---|---|---|---|---|---|
 | Regresión logística | 0.596 | 0.684 | 0.088 | 0.567 | 0.641 |
-| Random Forest | 0.720 | 0.815 | 0.095 | 0.660 | 0.735 |
+| Random Forest | 0.719 | 0.815 | 0.095 | 0.660 | 0.735 |
 | HistGB | 0.737 | 0.825 | 0.088 | 0.673 | 0.743 |
 | MLP | 0.761 | 0.829 | 0.068 | 0.693 | 0.748 |
 | Voting | 0.758 | 0.828 | 0.070 | 0.691 | 0.747 |
 | **Stacking** | **0.766** | **0.834** | 0.068 | 0.697 | 0.751 |
 
-Con 500 000 eventos de prueba, el intervalo de confianza del 95 % del AUC mide unos ±0.001 en todos los modelos, por lo que las diferencias de la tabla son reales salvo las menores de 0.002. Además, el AUC en prueba difiere del de validación en menos de 0.004, lo que indica que la selección de modelos no sobreajustó la validación.
+Con 499 398 eventos de prueba, el intervalo de confianza del 95 % del AUC mide unos ±0.001 en todos los modelos, por lo que las diferencias de la tabla son reales salvo las menores de 0.002. Además, el AUC en prueba difiere del de validación en menos de 0.004, lo que indica que la selección de modelos no sobreajustó la validación.
 
 ![AUC en prueba por modelo y conjunto de variables, con intervalos de confianza del 95 %](figuras/prueba_auc_A_vs_B.png)
 
@@ -93,14 +93,14 @@ La importancia por permutación (caída del AUC de HistGB al barajar una variabl
 |---|---|---|
 | Regresión logística | 0.01 / 0.01 | 0.596 / 0.684 |
 | HistGB | 0.4 / 0.5 | 0.737 / 0.825 |
-| Random Forest | 1.0 / 1.8 | 0.720 / 0.815 |
+| Random Forest | 1.0 / 1.8 | 0.719 / 0.815 |
 | MLP | 3.0 / 3.1 | 0.761 / 0.829 |
 | Voting* | 4.4 / 5.5 | 0.758 / 0.828 |
 | Stacking | 12.5 / 13.5 | 0.766 / 0.834 |
 
 \* Suma de los tiempos de sus cuatro modelos base.
 
-Pasar de la regresión logística a un modelo no lineal es la mejora importante (de 0.68 a 0.82 con B por medio minuto de cómputo). Después los rendimientos decrecen: la red le saca 0.004 a HistGB con B a cambio de seis veces más tiempo, y el stacking le saca 0.005 a la red con cuatro veces más. La excepción es el conjunto A, donde la red supera a HistGB por 0.024. El Voting no mejora a la red sola, porque promedia con el mismo peso a la regresión logística, que es mucho más débil; el stacking le asigna un peso negativo pequeño y concentra casi todo en HistGB y la red.
+Pasar de la regresión logística a un modelo no lineal es la mejora importante (de 0.68 a 0.82 con B por medio minuto de cómputo). Después los rendimientos decrecen: la red le saca 0.004 a HistGB con B a cambio de seis veces más tiempo, y el stacking le saca 0.005 a la red con cuatro veces más. La excepción es el conjunto A, donde la red supera a HistGB por 0.023. El Voting no mejora a la red sola, porque promedia con el mismo peso a la regresión logística, que es mucho más débil; el stacking le asigna un peso negativo pequeño y concentra casi todo en HistGB y la red.
 
 ![AUC en prueba frente al tiempo de entrenamiento](figuras/prueba_costo.png)
 
