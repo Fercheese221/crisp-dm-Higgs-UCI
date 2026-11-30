@@ -240,3 +240,5 @@ resultados/*.npz
 anaconda_projects/
 # Modelos entrenados (pesados, se regeneran con notebooks/03_modelado.ipynb)
 modelos/
+
+modelos/
