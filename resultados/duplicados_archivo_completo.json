@@ -1,0 +1,11 @@
+{
+  "filas": 11000000,
+  "filas_unicas": 10721302,
+  "filas_repetidas": 278698,
+  "porcentaje_repetidas": 2.534,
+  "repetidas_de_senal": 0,
+  "repetidas_de_fondo": 278698,
+  "grupos_con_etiquetas_contradictorias": 0,
+  "prueba_repetidas_dentro_de_si": 602,
+  "prueba_filas_con_copia_en_el_resto_del_archivo": 23911
+}

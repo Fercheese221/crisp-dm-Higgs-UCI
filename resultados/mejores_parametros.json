@@ -4,39 +4,39 @@
   },
   "RandomForest_A": {
     "modelo__min_samples_leaf": 10,
-    "modelo__max_features": "sqrt"
+    "modelo__max_features": 0.5
   },
   "HistGB_A": {
-    "modelo__min_samples_leaf": 100,
-    "modelo__max_leaf_nodes": 63,
+    "modelo__min_samples_leaf": 300,
+    "modelo__max_leaf_nodes": 255,
     "modelo__learning_rate": 0.05,
-    "modelo__l2_regularization": 1.0
+    "modelo__l2_regularization": 10.0
   },
   "MLP_A": {
     "modelo__hidden_layer_sizes": [
-      128,
-      64
+      256,
+      128
     ],
-    "modelo__alpha": 0.001
+    "modelo__alpha": 0.01
   },
   "LogReg_B": {
-    "modelo__C": 10
+    "modelo__C": 100
   },
   "RandomForest_B": {
     "modelo__min_samples_leaf": 10,
     "modelo__max_features": 0.33
   },
   "HistGB_B": {
-    "modelo__min_samples_leaf": 100,
-    "modelo__max_leaf_nodes": 63,
-    "modelo__learning_rate": 0.05,
+    "modelo__min_samples_leaf": 300,
+    "modelo__max_leaf_nodes": 127,
+    "modelo__learning_rate": 0.03,
     "modelo__l2_regularization": 1.0
   },
   "MLP_B": {
     "modelo__hidden_layer_sizes": [
-      128,
-      64
+      256,
+      128
     ],
-    "modelo__alpha": 0.001
+    "modelo__alpha": 0.01
   }
 }

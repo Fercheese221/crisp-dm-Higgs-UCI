@@ -161,7 +161,7 @@ ESPACIOS = {
     "MLP": dict(
         modelo=MLPClassifier(batch_size=256, early_stopping=True, max_iter=200,
                              random_state=SEMILLA),
-        prep=dict(escalar=True, log_colas=True), n_jobs=-1, n_iter=8,
+        prep=dict(escalar=True, log_colas=False), n_jobs=-1, n_iter=8,
         params={"modelo__hidden_layer_sizes": [(64, 64), (128, 64), (128, 128, 64), (256, 128)],
                 "modelo__alpha": [1e-4, 1e-3, 1e-2]}),
 }
