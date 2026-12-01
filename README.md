@@ -13,10 +13,13 @@ usando solo las variables de bajo nivel, y cuánto aportan las de alto nivel?
 3. Abrir notebooks/00_muestreo.ipynb, poner en RUTA_CSV la ruta al archivo
    descargado y ejecutar todas las celdas. Genera data/higgs_sample.parquet
    y data/higgs_test.parquet (semilla 42, así todos obtienen los mismos archivos).
-4. Ejecutar los notebooks en orden: 01_eda, 02_preparacion y 03_modelado.
-   El 03 tarda unos 30 minutos, más unos 12 si se dejan activadas las
+4. Ejecutar los notebooks en orden: 01_eda, 02_preparacion, 03_modelado,
+   04_evaluacion y 05_conclusiones.
+   El 03 tarda alrededor de una hora en una computadora de 16 núcleos (casi la
+   mitad es el stacking) y unos 10 minutos más si se dejan activadas las
    semillas extra del MLP (`CORRER_SEMILLAS_MLP`). Guarda los modelos en
-   `modelos/` y las tablas en `resultados/`.
+   `modelos/` y las tablas en `resultados/`. El 04 evalúa una sola vez en el
+   conjunto de prueba y guarda las probabilidades en `resultados/probas_prueba.npz`.
 
 ## Estructura
 - `data/`: parquet locales (ignorados por Git)

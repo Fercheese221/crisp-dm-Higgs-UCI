@@ -33,9 +33,7 @@ Notebooks 02 y 03 ejecutados y con los textos actualizados. Resultados en `resul
 Decisiones tomadas con la corrida: `log1p` descartado para todos los modelos (sección 6 del 02), `Voting3` incluido como control, y el stacking supera a las tres semillas del MLP.
 
 ## Pendiente
-- Correr `scripts/duplicados_hash.py` sobre el `HIGGS.csv` completo y reportar el resultado.
 - Varios óptimos del Gradient Boosting y de la red siguen en el borde de su rejilla: se puede ampliar la búsqueda si se quiere afinar.
-- Fase 5 (evaluación con el conjunto de prueba) con los mismos modelos.
 
 ## Cambios de repo que no están en estos archivos
 - `requirements.txt`: `scikit-learn>=1.6`.
